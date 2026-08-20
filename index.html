@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard Jadwal Pelajaran TKJ</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+</head>
+
+<body>
+
+<!-- =========================
+     BACKGROUND
+========================= -->
+
+<div class="background">
+    <div class="circle one"></div>
+    <div class="circle two"></div>
+    <div class="circle three"></div>
+</div>
+
+<!-- =========================
+     SIDEBAR
+========================= -->
+
+<div id="sidebar" class="sidebar">
+
+    <div class="sidebar-header">
+
+        <img
+        id="sidebarPhoto"
+        src="assets/images/default-profile.png"
+        alt="Foto Profil">
+
+        <h2 id="sidebarName">
+            Ahmad Zaini
+        </h2>
+
+        <p>
+            Teknik Komputer dan Jaringan
+        </p>
+
+    </div>
+
+    <ul>
+
+        <li onclick="closeSidebar()">
+            <i class="fa-solid fa-house"></i>
+            Dashboard
+        </li>
+
+        <li onclick="openProfile()">
+            <i class="fa-solid fa-user"></i>
+            Edit Profil
+        </li>
+
+        <li onclick="openActivity()">
+            <i class="fa-solid fa-calendar-check"></i>
+            Edit Kegiatan
+        </li>
+
+        <li onclick="openAddSubject()">
+            <i class="fa-solid fa-plus"></i>
+            Tambah Mata Pelajaran
+        </li>
+
+        <li onclick="backupData()">
+            <i class="fa-solid fa-download"></i>
+            Backup Data
+        </li>
+
+        <li onclick="restoreData()">
+            <i class="fa-solid fa-upload"></i>
+            Restore Data
+        </li>
+
+        <li onclick="resetData()">
+            <i class="fa-solid fa-rotate-left"></i>
+            Reset Data
+        </li>
+
+        <li onclick="aboutApp()">
+            <i class="fa-solid fa-circle-info"></i>
+            Tentang
+        </li>
+
+    </ul>
+
+</div>
+
+<div id="overlay" onclick="closeSidebar()"></div>
+
+<!-- =========================
+     CONTAINER
+========================= -->
+
+<div class="container">
+
+<!-- =========================
+     HEADER
+========================= -->
+
+<header>
+
+    <button
+    id="menuBtn"
+    class="menu-btn"
+    onclick="openSidebar()">
+
+        <i class="fa-solid fa-bars"></i>
+
+    </button>
+
+    <div class="logo-area">
+
+        <img
+        src="logo-tkj.jpg"
+        class="logo-tkj"
+        alt="Logo TKJ">
+
+        <div>
+
+            <h1>
+                TKJ 3
+            </h1>
+
+            <p>
+                Teknik Komputer dan Jaringan
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="clock-box">
+
+        <h2 id="time">
+            00:00:00
+        </h2>
+
+        <p id="date">
+            Senin, 1 Januari 2026
+        </p>
+
+    </div>
+
+</header>
+
+<!-- =========================
+     PROFILE CARD
+========================= -->
+
+<section class="profile-card">
+
+    <div class="profile-left">
+
+        <img
+        id="profilePhoto"
+        src="assets/images/default-profile.png"
+        alt="Foto Profil">
+
+        <div>
+
+            <h2 id="userName">
+                Ahmad Zaini
+            </h2>
+
+            <p>
+                <i class="fa-solid fa-laptop-code"></i>
+                Teknik Komputer dan Jaringan
+            </p>
+
+        </div>
+
+    </div>
+
+    <button
+    class="edit-profile-btn"
+    onclick="openProfile()">
+
+        <i class="fa-solid fa-pen"></i>
+
+    </button>
+
+</section>
+
+<!-- =========================
+     SEARCH
+========================= -->
+
+<section class="search-box">
+
+    <i class="fa-solid fa-magnifying-glass"></i>
+
+    <input
+    type="text"
+    id="searchInput"
+    placeholder="Cari mata pelajaran...">
+
+</section>
+
+<!-- =========================
+     MENU HARI
+========================= -->
+
+<section class="day-menu">
+
+    <button class="day active"
+    onclick="showDay('senin',this)">
+        Sen
+    </button>
+
+    <button class="day"
+    onclick="showDay('selasa',this)">
+        Sel
+    </button>
+
+    <button class="day"
+    onclick="showDay('rabu',this)">
+        Rab
+    </button>
+
+    <button class="day"
+    onclick="showDay('kamis',this)">
+        Kam
+    </button>
+
+    <button class="day"
+    onclick="showDay('jumat',this)">
+        Jum
+    </button>
+
+    <button class="day"
+    onclick="showDay('sabtu',this)">
+        Sab
+    </button>
+
+</section>
+
+<!-- =========================
+     KEGIATAN HARI INI
+========================= -->
+
+<section class="activity-card">
+
+    <div class="card-title">
+
+        <h2>
+
+            <i class="fa-solid fa-calendar-days"></i>
+
+            Kegiatan Hari Ini
+
+        </h2>
+
+        <button
+        class="edit-btn"
+        onclick="openActivity()">
+
+            <i class="fa-solid fa-pen"></i>
+
+        </button>
+
+    </div>
+
+    <h3 id="activityTitle">
+
+        Belum Ada Kegiatan
+
+    </h3>
+
+    <p id="activityTime">
+
+        --:-- - --:--
+
+    </p>
+
+    <p id="activityDesc">
+
+        Tambahkan kegiatan melalui menu Edit Kegiatan.
+
+    </p>
+
+</section>
+
+<!-- =========================
+     JUDUL JADWAL
+========================= -->
+
+<section class="schedule-header">
+
+    <h2>
+
+        <i class="fa-solid fa-book-open"></i>
+
+        Jadwal Pelajaran
+
+    </h2>
+
+    <span id="totalLesson">
+
+        0 Pelajaran
+
+    </span>
+
+</section>
+
+<!-- =========================
+     DAFTAR JADWAL
+========================= -->
+
+<section id="schedule" class="schedule-list">
+
+    <!-- Semua kartu mata pelajaran
+         akan dibuat oleh JavaScript -->
+
+</section>
+
+<!-- =========================
+     TOMBOL TAMBAH
+========================= -->
+
+<button
+id="addSubjectBtn"
+class="floating-btn"
+onclick="openAddSubject()">
+
+    <i class="fa-solid fa-plus"></i>
+
+</button>
+
+<!-- =========================
+     TEMPLATE KARTU
+     (Disembunyikan)
+========================= -->
+
+<template id="subjectTemplate">
+
+    <div class="subject-card">
+
+        <div class="subject-header">
+
+            <h2 class="subject-name">
+
+                💻 Pemrograman Web
+
+            </h2>
+
+            <div class="subject-action">
+
+                <button
+                class="icon-btn edit-btn">
+
+                    <i class="fa-solid fa-pen"></i>
+
+                </button>
+
+                <button
+                class="icon-btn delete-btn">
+
+                    <i class="fa-solid fa-trash"></i>
+
+                </button>
+
+            </div>
+
+        </div>
+
+        <div class="subject-info">
+
+            <p>
+
+                <i class="fa-solid fa-user-tie"></i>
+
+                <span class="teacher-name">
+
+                    Bu Rina
+
+                </span>
+
+            </p>
+
+            <p>
+
+                <i class="fa-solid fa-clock"></i>
+
+                <span class="lesson-time">
+
+                    07.00 - 08.30
+
+                </span>
+
+            </p>
+
+        </div>
+
+        <div class="pr-box">
+
+            <h4>
+
+                <i class="fa-solid fa-book"></i>
+
+                Pekerjaan Rumah
+
+            </h4>
+
+            <p class="pr-text">
+
+                Membuat Landing Page HTML & CSS
+
+            </p>
+
+        </div>
+
+        <div class="status-box">
+
+            <span class="status status-belum">
+
+                ⏳ Belum Dikerjakan
+
+            </span>
+
+        </div>
+
+    </div>
+
+</template>
+
+<!-- =========================
+     MODAL EDIT PROFIL
+========================= -->
+
+<div id="profileModal" class="modal">
+
+    <div class="modal-content">
+
+        <div class="modal-header">
+
+            <h2>
+                <i class="fa-solid fa-user-pen"></i>
+                Edit Profil
+            </h2>
+
+            <button
+            class="close-btn"
+            onclick="closeProfile()">
+
+                <i class="fa-solid fa-xmark"></i>
+
+            </button>
+
+        </div>
+
+        <div class="modal-body">
+
+            <div class="photo-area">
+
+                <img
+                id="previewPhoto"
+                src="assets/images/default-profile.png"
+                alt="Foto Profil">
+
+                <input
+                type="file"
+                id="photoInput"
+                accept="image/*"
+                hidden>
+
+                <button
+                class="primary-btn"
+                onclick="document.getElementById('photoInput').click()">
+
+                    <i class="fa-solid fa-image"></i>
+
+                    Pilih Foto dari Galeri
+
+                </button>
+
+            </div>
+
+            <div class="form-group">
+
+                <label>
+
+                    Nama
+
+                </label>
+
+                <input
+                type="text"
+                id="editName"
+                placeholder="Masukkan nama">
+
+            </div>
+
+            <div class="form-group">
+
+                <label>
+
+                    Jurusan
+
+                </label>
+
+                <input
+                type="text"
+                value="Teknik Komputer dan Jaringan"
+                readonly>
+
+            </div>
+
+        </div>
+
+        <div class="modal-footer">
+
+            <button
+            class="save-btn"
+            onclick="saveProfile()">
+
+                <i class="fa-solid fa-floppy-disk"></i>
+
+                Simpan Profil
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- =========================
+     MODAL TAMBAH / EDIT
+     MATA PELAJARAN
+========================= -->
+
+<div id="subjectModal" class="modal">
+
+    <div class="modal-content">
+
+        <div class="modal-header">
+
+            <h2 id="subjectModalTitle">
+                <i class="fa-solid fa-book"></i>
+                Tambah Mata Pelajaran
+            </h2>
+
+            <button
+            class="close-btn"
+            onclick="closeSubject()">
+
+                <i class="fa-solid fa-xmark"></i>
+
+            </button>
+
+        </div>
+
+        <div class="modal-body">
+
+            <!-- Hari -->
+
+            <div class="form-group">
+
+                <label>Hari</label>
+
+                <select id="subjectDay">
+
+                    <option value="senin">Senin</option>
+                    <option value="selasa">Selasa</option>
+                    <option value="rabu">Rabu</option>
+                    <option value="kamis">Kamis</option>
+                    <option value="jumat">Jumat</option>
+                    <option value="sabtu">Sabtu</option>
+
+                </select>
+
+            </div>
+
+            <!-- Mata Pelajaran -->
+
+            <div class="form-group">
+
+                <label>Mata Pelajaran</label>
+
+                <input
+                type="text"
+                id="subjectName"
+                placeholder="Contoh: Pemrograman Web">
+
+            </div>
+
+            <!-- Guru -->
+
+            <div class="form-group">
+
+                <label>Nama Guru</label>
+
+                <input
+                type="text"
+                id="teacherName"
+                placeholder="Contoh: Bu Rina">
+
+            </div>
+
+            <!-- Jam -->
+
+            <div class="form-group">
+
+                <label>Jam Pelajaran</label>
+
+                <input
+                type="text"
+                id="lessonTime"
+                placeholder="07.00 - 08.30">
+
+            </div>
+
+            <!-- PR -->
+
+            <div class="form-group">
+
+                <label>Pekerjaan Rumah</label>
+
+                <textarea
+                id="homework"
+                rows="4"
+                placeholder="Masukkan PR..."></textarea>
+
+            </div>
+
+            <!-- Status PR -->
+
+            <div class="form-group">
+
+                <label>Status PR</label>
+
+                <select id="homeworkStatus">
+
+                    <option value="belum">
+                        ⏳ Belum Dikerjakan
+                    </option>
+
+                    <option value="selesai">
+                        ✅ Sudah Dikerjakan
+                    </option>
+
+                </select>
+
+            </div>
+
+        </div>
+
+        <div class="modal-footer">
+
+            <button
+            class="save-btn"
+            onclick="saveSubject()">
+
+                <i class="fa-solid fa-floppy-disk"></i>
+
+                Simpan Mata Pelajaran
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- =========================
+     MODAL EDIT KEGIATAN
+========================= -->
+
+<div id="activityModal" class="modal">
+
+    <div class="modal-content">
+
+        <div class="modal-header">
+
+            <h2>
+
+                <i class="fa-solid fa-calendar-days"></i>
+
+                Edit Kegiatan Hari Ini
+
+            </h2>
+
+            <button
+            class="close-btn"
+            onclick="closeActivity()">
+
+                <i class="fa-solid fa-xmark"></i>
+
+            </button>
+
+        </div>
+
+        <div class="modal-body">
+
+            <!-- Hari -->
+
+            <div class="form-group">
+
+                <label>Hari</label>
+
+                <select id="activityDay">
+
+                    <option value="senin">Senin</option>
+                    <option value="selasa">Selasa</option>
+                    <option value="rabu">Rabu</option>
+                    <option value="kamis">Kamis</option>
+                    <option value="jumat">Jumat</option>
+                    <option value="sabtu">Sabtu</option>
+
+                </select>
+
+            </div>
+
+            <!-- Judul -->
+
+            <div class="form-group">
+
+                <label>Judul Kegiatan</label>
+
+                <input
+                type="text"
+                id="activityName"
+                placeholder="Contoh: Upacara Bendera">
+
+            </div>
+
+            <!-- Jam -->
+
+            <div class="form-group">
+
+                <label>Jam Kegiatan</label>
+
+                <input
+                type="text"
+                id="activityHour"
+                placeholder="06.30 - 07.00">
+
+            </div>
+
+            <!-- Keterangan -->
+
+            <div class="form-group">
+
+                <label>Keterangan</label>
+
+                <textarea
+                id="activityDescription"
+                rows="4"
+                placeholder="Masukkan keterangan kegiatan..."></textarea>
+
+            </div>
+
+        </div>
+
+        <div class="modal-footer">
+
+            <button
+            class="save-btn"
+            onclick="saveActivity()">
+
+                <i class="fa-solid fa-floppy-disk"></i>
+
+                Simpan Kegiatan
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- =========================
+     MODAL TENTANG
+========================= -->
+
+<div id="aboutModal" class="modal">
+
+    <div class="modal-content">
+
+        <div class="modal-header">
+
+            <h2>
+                <i class="fa-solid fa-circle-info"></i>
+                Tentang Aplikasi
+            </h2>
+
+            <button
+            class="close-btn"
+            onclick="closeAbout()">
+
+                <i class="fa-solid fa-xmark"></i>
+
+            </button>
+
+        </div>
+
+        <div class="modal-body about-body">
+
+            <img
+            src="assets/images/logo-tkj.png"
+            class="about-logo"
+            alt="Logo TKJ">
+
+            <h2>Dashboard Jadwal Pelajaran TKJ</h2>
+
+            <p class="version">
+                Versi 5.0
+            </p>
+
+            <p>
+                Aplikasi ini dibuat untuk membantu siswa
+                Teknik Komputer dan Jaringan mengelola
+                jadwal pelajaran, kegiatan harian,
+                pekerjaan rumah, dan data profil
+                secara praktis.
+            </p>
+
+            <hr>
+
+            <h3>Fitur</h3>
+
+            <ul class="feature-list">
+
+                <li>👤 Edit Profil</li>
+                <li>📷 Foto dari Galeri</li>
+                <li>📅 Jadwal Senin - Sabtu</li>
+                <li>📌 Kegiatan Harian</li>
+                <li>➕ Tambah Mata Pelajaran</li>
+                <li>✏️ Edit Mata Pelajaran</li>
+                <li>🗑️ Hapus Mata Pelajaran</li>
+                <li>📝 Edit PR</li>
+                <li>📋 Status PR</li>
+                <li>🔍 Pencarian</li>
+                <li>💾 Local Storage</li>
+
+            </ul>
+
+            <hr>
+
+            <p class="copyright">
+
+                © 2026 Dashboard TKJ
+
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- =========================
+     FOOTER
+========================= -->
+
+<footer>
+
+    <p>
+
+        Dibuat dengan ❤️ untuk
+        Teknik Komputer dan Jaringan
+
+    </p>
+
+</footer>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
